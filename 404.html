@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Saffelberg Investments</title><meta name="robots" content="noindex">
+<script>
+(function(){
+  var m={'history':'about','team':'about','castle':'about','meeting-center':'about','strategy':'approach','objectives':'approach','selection-process':'approach','how-we-support-you':'approach','portfolio':'portfolio','p-e-participations':'portfolio','real-estate':'portfolio','early-stage':'portfolio','exits':'portfolio','blog':'home','contact':'contact','careers':'careers','privacy':'privacy'};
+  var base=location.hostname.endsWith('github.io')?'/website/':'/';
+  var p=location.pathname.slice(base.length).replace(/\/+$/,'').split('/')[0].toLowerCase();
+  location.replace(base+'#'+(m[p]||'home'));
+})();
+</script></head><body><a href="/">Saffelberg Investments</a></body></html>
