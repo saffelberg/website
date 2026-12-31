@@ -62,7 +62,7 @@ nav a:hover{color:#fff}nav a.on{color:#fff;border-color:var(--gold)}
 .hero{position:relative;color:#fff;background:var(--deep) url(img/hero-v7.webp) 25% 40%/cover;min-height:min(78vh,720px);display:flex;align-items:flex-end}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,40,36,.85) 0%,rgba(0,40,36,.55) 40%,rgba(0,40,36,0) 70%)}
 .hero .wrap{position:relative;width:100%;padding-block:clamp(56px,10vw,120px)}
-.hero h1{max-width:13ch}@media(min-width:1500px){.hero{min-height:min(max(78vh,38vw),90vh);background-position:25% 52%}}@media(max-width:1499px) and (max-resolution:1.5dppx){.hero{background-image:url(img/hero-v7-1920.webp)}}@media(max-width:760px){.hero{background-image:url(img/hero-v7-m2.webp)}}
+.hero h1{max-width:none;text-wrap:balance;font-size:clamp(36px,3.2vw,46px)}@media(min-width:1500px){.hero{min-height:min(max(78vh,38vw),90vh);background-position:25% 52%}}@media(max-width:1499px) and (max-resolution:1.5dppx){.hero{background-image:url(img/hero-v7-1920.webp)}}@media(max-width:760px){.hero{background-image:url(img/hero-v7-m2.webp)}}
 .hero p{font-size:19px;max-width:46ch;color:#e4ece8}.hero h1,.hero p{text-shadow:0 1px 16px rgba(0,30,27,.55)}
 @media(min-width:761px) and (max-width:1100px){.hero{background-position:64% 40%}.hero::before{background:linear-gradient(90deg,rgba(0,40,36,.9) 0%,rgba(0,40,36,.74) 46%,rgba(0,40,36,.12) 88%)}}
 @media(max-width:760px){.hero{background-position:50% 50%}.hero::before{background:linear-gradient(180deg,rgba(0,40,36,.35) 0%,rgba(0,40,36,.88) 45%)}.hero p{font-size:17px}}
@@ -76,7 +76,7 @@ nav a:hover{color:#fff}nav a.on{color:#fff;border-color:var(--gold)}
 @media(max-width:760px){.figs .wrap{grid-template-columns:1fr 1fr}.figs .wrap>div{padding:22px 12px 22px 0!important;border:0}}
 </style>
 <div class="hero"><div class="wrap">
-<h1>Family capital, invested for the long term.</h1>
+<h1>Family capital,<br>invested for <span style="white-space:nowrap">the long term.</span></h1>
 <p>Saffelberg Investments is a family-owned investment company. Since 2007 we have invested directly in companies, loans, property and energy projects, and through private funds run by specialist managers.</p>
 <div class="acts"><a class="btn solid" href="/approach/">Our approach</a><a class="btn" href="/contact/">Send us an opportunity</a></div>
 </div></div>
