@@ -2,8 +2,10 @@
 <html lang="en"><head><meta charset="utf-8"><title>Saffelberg Investments</title><meta name="robots" content="noindex">
 <script>
 (function(){
-  var m={'history':'about','team':'about','castle':'about','meeting-center':'about','strategy':'approach','objectives':'approach','selection-process':'approach','how-we-support-you':'approach','p-e-participations':'portfolio','real-estate':'portfolio','early-stage':'portfolio','exits':'portfolio','blog':''};
+  var g={about:['history','team','castle','castle-slideshow','meeting-center','jos-sluys','luc-osselaer','jan-geerts','marleen-vercammen','arnold-benoot','isabelle-deurbroeck','karsten-verhaegen','christophe-de-wit','annelies-verbruggen','corporate-social-responsability','local-cultural-ini','up-with-people','sponsorship','kleur-en-klank','living-ethical-standards'],approach:['strategy','objectives','selection-process','how-we-support-you','p-e-funds','fast-track'],portfolio:['p-e-participations','real-estate','early-stage','exits'],careers:['administratief-medewerker','investment-manager','junior-accountant']};
+  var m={};for(var k in g)g[k].forEach(function(p){m[p]=k});
   var p=location.pathname.replace(/^\/+|\/+$/g,'').split('/')[0].toLowerCase();
-  var t=m[p];location.replace(t?'/'+t+'/':'/');
+  var t=m[p]||(p.indexOf('kopie-van-')===0?'about':'');
+  location.replace(t?'/'+t+'/':'/');
 })();
 </script></head><body><a href="/">Saffelberg Investments</a></body></html>
