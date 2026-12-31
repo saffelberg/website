@@ -275,7 +275,7 @@ nav a:hover{color:#fff}nav a.on{color:#fff;border-color:var(--gold)}
 </style>
 <div class="phead"><div class="wrap">
 <h1>About Saffelberg</h1>
-<p>A family-owned investment company at Kasteel van Saffelberg in Pajottegem, near Brussels.</p>
+<p>Our story, our office at Kasteel van Saffelberg and our team.</p>
 </div></div>
 <div class="sec"><div class="wrap">
 <div style="max-width:760px"><h2>Who we are</h2>
@@ -495,7 +495,7 @@ render();
 
 const HOME=['mooze-gym','deminor','effortel','storm-audio','pillco-medical','pozyx','e-villas','ectosense','datatonic','bleckmann','soa-people','ls-bedding'];
 const EXITED=['ectosense','datatonic','bleckmann','soa-people','ls-bedding'];
-document.getElementById('homeLogos').innerHTML=HOME.map(k=>EXITED.includes(k)?`<div class="ex"><span class="lw">${logo(k,4200,150,56)}</span><small>Exited</small></div>`:`<div class="cu"><span class="lw">${logo(k,4200,150,56)}</span><small>Current</small></div>`).join('');
+document.getElementById('homeLogos').innerHTML=HOME.map(k=>EXITED.includes(k)?`<div class="ex"><span class="lw">${logo(k,4200,150,56)}</span><small>Realized</small></div>`:`<div class="cu"><span class="lw">${logo(k,4200,150,56)}</span><small>Current</small></div>`).join('');
 
 const LI={"Jos Sluys": "jos-sluys-1403627", "Luc Osselaer": "luc-osselaer-158140", "Marleen Vercammen": "marleen-vercammen-a2339825", "Jan Geerts": "jan-geerts-8229482b", "Arnold Benoot": "arnold-benoot-0343401", "Thomas Van den Abbeele": "thomas-van-den-abbeele-354aa694", "Kim Torfs": "kimtorfs"};
 const TEAM=[
