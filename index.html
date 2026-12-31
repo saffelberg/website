@@ -245,6 +245,7 @@ nav a:hover{color:#fff}nav a.on{color:#fff;border-color:var(--gold)}
 .card .lb{height:72px;display:flex;align-items:center}
 .card .tl{font:400 26px/1.1 var(--serif);color:var(--green)}
 .card h3{font:600 17px var(--sans);margin:4px 0 0}
+.card .co{color:inherit;text-decoration:none}.card h3 .co::after,.card .co .tl::after{content:" \2197\FE0E";font:400 .8em var(--sans);color:var(--goldt)}.card .co:hover{text-decoration:underline;text-underline-offset:3px}.card .lb .co:hover .lg{background:var(--green)}
 .card p{font-size:15px;color:var(--soft);margin:0}
 .card small{font-size:13px;color:var(--goldt);margin-top:auto}
 .tag{font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:4px;padding:1px 9px;align-self:flex-start}
@@ -478,6 +479,8 @@ const REAL=[
 ['Proceedix','proceedix','Mobile work-instruction and inspection software, Ghent; sold to Symphony Industrial AI in 2021.'],
 ['Pupin','new-energy-solutions','95 MW wind farm, Serbia; sold in 2023.'],
 ['Rieme','','Brownfield site redeveloped into a distribution center, Ghent port area; sold in 2020.']];
+const WEB={'Mooze Gym':'https://www.moozegym.be/','Pillco Medical':'https://www.pillcomedical.be/','Deminor':'https://www.deminor.com/','WorkinWith':'https://www.workinwith.com/','Effortel':'https://www.effortel.com/','Figari':'https://www.figarigroup.com/','Storm Audio':'https://www.stormaudio.com/','Hyloris':'https://hyloris.com/',"E-villa's":'https://www.evillas.be/','Pozyx':'https://www.pozyx.io/','BRIKL':'https://www.brikl.com/','Iristick':'https://www.iristick.com/','Diabatix':'https://www.diabatix.com/','AllWaves':'https://allwaves.surf/'};
+const ext=(n,h,x)=>WEB[n]?`<a class="co" href="${WEB[n]}" target="_blank" rel="noopener"${x||''}>${h}</a>`:h;
 const by=(a,b)=>a[0].localeCompare(b[0]);CUR.sort(by);REAL.sort(by);
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -488,7 +491,7 @@ function render(){
   const areas=['All','Company','Real estate','Infra','Lending','Technology'].filter(a=>a==='All'||CUR.some(r=>r[1]===a));
   filt.style.display=tab==='cur'?'flex':'none';
   filt.innerHTML=areas.map(a=>`<button aria-pressed="${a===area}" data-a="${a}">${a==='All'?'All':a==='Company'?'Established companies':a==='Technology'?'Emerging technology':a==='Lending'?'Private lending':a==='Infra'?'Infrastructure and energy':a}</button>`).join('');
-  const rows=tab==='cur'?CUR.filter(r=>area==='All'||r[1]===area).map(r=>`<div class="card"><div class="lb">${box(r[0],r[2])}</div>${r[2]?`<h3>${esc(r[0])}</h3>`:''}<p>${esc(r[3])}</p><span class="tag">${r[1]==='Company'?'Established company':r[1]==='Technology'?'Emerging technology':r[1]==='Lending'?'Private lending':r[1]==='Infra'?'Infrastructure and energy':r[1]}${r[4]?" · since "+r[4]:""}</span></div>`)
+  const rows=tab==='cur'?CUR.filter(r=>area==='All'||r[1]===area).map(r=>`<div class="card"><div class="lb">${ext(r[0],box(r[0],r[2]),r[2]?' tabindex="-1" aria-hidden="true"':'')}</div>${r[2]?`<h3>${ext(r[0],esc(r[0]))}</h3>`:''}<p>${esc(r[3])}</p><span class="tag">${r[1]==='Company'?'Established company':r[1]==='Technology'?'Emerging technology':r[1]==='Lending'?'Private lending':r[1]==='Infra'?'Infrastructure and energy':r[1]}${r[4]?" · since "+r[4]:""}</span></div>`)
    :REAL.map(r=>`<div class="card"><div class="lb">${box(r[0],r[1])}</div>${r[1]?`<h3>${esc(r[0])}</h3>`:''}<p>${esc(r[2])}</p>${r[3]?`<small>${esc(r[3])}</small>`:''}</div>`);
   cards.innerHTML=rows.join('');
 }
