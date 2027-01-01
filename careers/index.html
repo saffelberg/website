@@ -416,7 +416,7 @@ footer .brand img{height:32px}footer .brand b{font-size:22px;color:#fff}
 </style>
 <footer><div class="wrap">
 <a class="brand" href="/" style="margin:0"><img src="img/mark.svg" alt=""><div><b>Saffelberg</b><span>investments</span></div></a>
-<div>© 2026 Saffelberg Investments NV · <a class="addr" href="https://www.google.com/maps/search/?api=1&query=Saffelberg+Investments&query_place_id=ChIJC3LeNJi5w0cRiIgXn6TIAgM" target="_blank" rel="noopener">Oplombeekstraat 6, 1755 Pajottegem, Belgium</a><br>Company number 0892.301.812 · RPR Brussels · VAT BE 0892.301.812<br><span style="opacity:.75">Saffelberg invests its own capital only. It provides no investment services and offers no credit to the public or to consumers.</span></div>
+<div>© <span id="yr">2027</span> Saffelberg Investments NV · <a class="addr" href="https://www.google.com/maps/search/?api=1&query=Saffelberg+Investments&query_place_id=ChIJC3LeNJi5w0cRiIgXn6TIAgM" target="_blank" rel="noopener">Oplombeekstraat 6, 1755 Pajottegem, Belgium</a><br>Company number 0892.301.812 · RPR Brussels · VAT BE 0892.301.812<br><span style="opacity:.75">Saffelberg invests its own capital only. It provides no investment services and offers no credit to the public or to consumers.</span></div>
 <div><a href="/contact/">Contact</a> · <a href="/careers/">Careers</a> · <a href="/privacy/">Legal notice and privacy</a></div>
 </div></footer>
 
@@ -479,6 +479,7 @@ const REAL=[
 ['Proceedix','proceedix','Mobile work-instruction and inspection software, Ghent; sold to Symphony Industrial AI in 2021.'],
 ['Pupin','new-energy-solutions','95 MW wind farm, Serbia; sold in 2023.'],
 ['Rieme','','Brownfield site redeveloped into a distribution center, Ghent port area; sold in 2020.']];
+try{document.getElementById('yr').textContent=new Intl.DateTimeFormat('en',{year:'numeric',timeZone:'Europe/Brussels'}).format(new Date())}catch(e){}
 const WEB={'Mooze Gym':'https://www.moozegym.be/','Pillco Medical':'https://www.pillcomedical.be/','Deminor':'https://www.deminor.com/','WorkinWith':'https://www.workinwith.com/','Effortel':'https://www.effortel.com/','Figari':'https://www.figarigroup.com/','Storm Audio':'https://www.stormaudio.com/','Hyloris':'https://hyloris.com/',"E-villa's":'https://www.evillas.be/','Pozyx':'https://www.pozyx.io/','BRIKL':'https://www.brikl.com/','Iristick':'https://www.iristick.com/','Diabatix':'https://www.diabatix.com/','AllWaves':'https://allwaves.surf/'};
 const ext=(n,h,x)=>WEB[n]?`<a class="co" href="${WEB[n]}" target="_blank" rel="noopener"${x||''}>${h}</a>`:h;
 const by=(a,b)=>a[0].localeCompare(b[0]);CUR.sort(by);REAL.sort(by);
